@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <title>Issues</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@latest/dist/full.css" rel="stylesheet" />
+</head>
+
+<body class="bg-base-200">
+
+<!-- Navbar -->
+<div class="navbar bg-base-100 shadow px-6">
+  <div class="flex items-center gap-2">
+    <img src="assets/github-logo.png" class="w-8 h-8">
+    <h2 class="text-xl font-bold">GitHub Issue Tracker</h2>
+  </div>
+
+  <div class="ml-auto flex gap-2">
+    <input id="search-input" class="input input-bordered" placeholder="Search">
+    <button class="btn btn-primary" onclick="handleSearch()">Search</button>
+  </div>
+</div>
+
+<!-- Tabs -->
+<div class="p-5 flex gap-3">
+  <button id="tab-all" class="btn btn-outline" onclick="loadIssues('all')">All</button>
+  <button id="tab-open" class="btn btn-outline" onclick="loadIssues('open')">Open</button>
+  <button id="tab-closed" class="btn btn-outline" onclick="loadIssues('closed')">Closed</button>
+</div>
+
+<!-- Count -->
+<div class="px-5">
+  <h3 id="issue-count" class="font-semibold"></h3>
+</div>
+
+<!-- Loader -->
+<div id="loader" class="hidden flex justify-center p-10">
+  <img src="assets/loader.png" class="w-10 animate-spin">
+</div>
+
+<!-- Cards -->
+<div id="issue-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 p-5"></div>
+
+<!-- Modal -->
+<dialog id="issue-modal" class="modal">
+  <div class="modal-box max-w-xl rounded-xl p-6">
+
+    <div id="modal-content"></div>
+
+    <div class="modal-action">
+      <button class="btn btn-primary" onclick="closeModal()">Close</button>
+    </div>
+
+  </div>
+</dialog>
+
+<script src="js/app.js"></script>
+</body>
+</html>
